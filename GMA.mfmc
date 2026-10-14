@@ -3,5 +3,51 @@
   <ModuleType>MobiFlight Mega</ModuleType>
   <ModuleName>GMA</ModuleName>
   <PowerSavingTime>600</PowerSavingTime>
-  <Button Name="Button" Pin="2" />
+  <MultiplexerDriver Name="MultiplexerDriver" PinSx="25 23 21 19" />
+  <Output Name="COM1 LED" Pin="5" />
+  <Output Name="COM2 LED" Pin="9" />
+  <Output Name="COM3 LED" Pin="13" />
+  <Output Name="TEL LED" Pin="17" />
+  <Output Name="SPKR LED" Pin="21" />
+  <Output Name="HI SENS LED" Pin="25" />
+  <Output Name="NAV1 LED" Pin="28" />
+  <Output Name="NAV2 LED" Pin="26" />
+  <Output Name="PLAY LED" Pin="24" />
+  <Output Name="COPILOT LED" Pin="22" />
+  <Output Name="COM1 MIC LED" Pin="3" />
+  <Output Name="COM2 MIC LED" Pin="7" />
+  <Output Name="COM3 MIC LED" Pin="11" />
+  <Output Name="COM1 2 LED" Pin="15" />
+  <Output Name="PA LED" Pin="19" />
+  <Output Name="MKR MUTE LED" Pin="23" />
+  <Output Name="DME LED" Pin="31" />
+  <Output Name="ADF LED" Pin="29" />
+  <Output Name="AUX LED" Pin="27" />
+  <Output Name="MAN SQ LED" Pin="30" />
+  <Output Name="PILOT LED" Pin="20" />
+  <Button Name="COM1" Pin="16" />
+  <Button Name="COM2" Pin="12" />
+  <Button Name="COM3" Pin="8" />
+  <Button Name="TEL" Pin="35" />
+  <Button Name="SPKR" Pin="39" />
+  <Button Name="HI SENSE" Pin="43" />
+  <Button Name="NAV1" Pin="49" />
+  <Button Name="NAV2" Pin="47" />
+  <Button Name="PLAY" Pin="44" />
+  <Button Name="COPILOT" Pin="40" />
+  <Button Name="ENCDR PUSH" Pin="36" />
+  <Encoder Name="ENCDR OUTER" PinLeft="32" PinRight="68" EncoderType="0" />
+  <Button Name="COM1 MIC" Pin="18" />
+  <Button Name="COM2 MIC" Pin="14" />
+  <Button Name="COM3 MIC" Pin="10" />
+  <Button Name="COM1 2" Pin="6" />
+  <Button Name="PA" Pin="2" />
+  <Button Name="MKR MUTE" Pin="33" />
+  <Button Name="DME" Pin="37" />
+  <Button Name="ADF" Pin="41" />
+  <Button Name="AUX" Pin="45" />
+  <Button Name="MAN SQ" Pin="48" />
+  <Button Name="PILOT" Pin="46" />
+  <Button Name="DISP BKUP" Pin="42" />
+  <Encoder Name="ENCDR INNER" PinLeft="38" PinRight="34" EncoderType="0" />
 </Config>

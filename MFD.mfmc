@@ -3,5 +3,64 @@
   <ModuleType>MobiFlight Mega</ModuleType>
   <ModuleName>MFD</ModuleName>
   <PowerSavingTime>600</PowerSavingTime>
-  <Button Name="Button" Pin="2" />
+  <MultiplexerDriver Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  <MultiplexerDriver Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  <Encoder Name="MFD FMS Inner" PinLeft="4" PinRight="2" EncoderType="2" />
+  <Button Name="MFD RNG PAN Push" Pin="3" />
+  <Button Name="MFD PAN Right" Pin="5" />
+  <Output Name="MFD BTN Backlight" Pin="6" />
+  <Button Name="MFD PAN Down" Pin="7" />
+  <Button Name="MFD PROC" Pin="8" />
+  <Button Name="MFD PAN Left" Pin="9" />
+  <Output Name="MFD LCD Backlight" Pin="10" />
+  <Button Name="MFD PAN Up" Pin="11" />
+  <Button Name="MFD CLR" Pin="12" />
+  <Button Name="MFD NC" Pin="13" />
+  <Button Name="MFD FPL" Pin="14" />
+  <Encoder Name="MFD RNG PAN Encd" PinLeft="15" PinRight="17" EncoderType="2" />
+  <Button Name="MFD DIR TO" Pin="16" />
+  <Button Name="MFD CRS BARO Push " Pin="18" />
+  <Encoder Name="MFD COM VOL" PinLeft="19" PinRight="21" EncoderType="0" />
+  <Encoder Name="MFD CRSBARO OUT" PinLeft="20" PinRight="22" EncoderType="2" />
+  <Button Name="MFD COM VOL Push" Pin="23" />
+  <Encoder Name="MFD CRSBARO IN" PinLeft="26" PinRight="24" EncoderType="2" />
+  <Button Name="MFD COM Flip Flop" Pin="25" />
+  <Encoder Name="MFD COM IN" PinLeft="27" PinRight="29" EncoderType="2" />
+  <Button Name="MFD COM Push" Pin="28" />
+  <Encoder Name="MFD COM OUT" PinLeft="31" PinRight="30" EncoderType="2" />
+  <Button Name="MFD NAV" Pin="32" />
+  <InputMultiplexer Name="MFD MUX1" DataPin="33" NumBytes="2">
+    <Selector Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  </InputMultiplexer>
+  <Button Name="MFD APR" Pin="34" />
+  <Button Name="MFD VS" Pin="36" />
+  <Button Name="MFD FLC" Pin="38" />
+  <Button Name="MFD FD" Pin="40" />
+  <Button Name="MFD ALT" Pin="42" />
+  <Encoder Name="MFD FMS OUT" PinLeft="43" PinRight="45" EncoderType="2" />
+  <Button Name="MFD VNV" Pin="44" />
+  <Button Name="MFD BC" Pin="46" />
+  <Button Name="MFD NOSE UP" Pin="47" />
+  <Button Name="MFD NOSE DN" Pin="48" />
+  <Button Name="MFD FMS Push" Pin="49" />
+  <Encoder Name="MFD ALT IN" PinLeft="52" PinRight="50" EncoderType="2" />
+  <Encoder Name="MFD ALT OUT" PinLeft="51" PinRight="53" EncoderType="2" />
+  <Encoder Name="MFD HDG Encdr" PinLeft="54" PinRight="56" EncoderType="0" />
+  <Encoder Name="MFD NAV OUT" PinLeft="57" PinRight="55" EncoderType="2" />
+  <Button Name="MFD HDG Push" Pin="58" />
+  <Encoder Name="MFD NAV IN" PinLeft="61" PinRight="59" EncoderType="2" />
+  <Button Name="MFD AP" Pin="60" />
+  <Button Name="MFD HDG" Pin="62" />
+  <Encoder Name="MFD NAV VOL" PinLeft="65" PinRight="63" EncoderType="0" />
+  <Button Name="MFD ENT" Pin="67" />
+  <InputMultiplexer Name="MFD MUX2" DataPin="64" NumBytes="2">
+    <Selector Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  </InputMultiplexer>
+  <InputMultiplexer Name="MFD MUX3" DataPin="66" NumBytes="2">
+    <Selector Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  </InputMultiplexer>
+  <InputMultiplexer Name="MFD MUX4" DataPin="68" NumBytes="2">
+    <Selector Name="MultiplexerDriver" PinSx="41 39 37 35" />
+  </InputMultiplexer>
+  <Button Name="MFD MENU" Pin="69" />
 </Config>
