@@ -206,12 +206,12 @@
         {
           "button": {
             "onPress": {
-              "Command": "2 (>B:ELECTRICAL_BATTERY_STBY_2_Set)",
+              "Command": "2 (>B:ELECTRICAL_BATTERY_STBY_2_Set) 1 (>L:XMLVAR_STBYBattery_IsHeld, Number)",
               "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "onRelease": {
-              "Command": "1 (>B:ELECTRICAL_BATTERY_STBY_2_Set)",
+              "Command": "0 (>L:XMLVAR_STBYBattery_IsHeld, Number)",
               "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
