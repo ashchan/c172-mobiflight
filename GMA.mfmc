@@ -3,7 +3,6 @@
   <ModuleType>MobiFlight Mega</ModuleType>
   <ModuleName>GMA</ModuleName>
   <PowerSavingTime>600</PowerSavingTime>
-  <MultiplexerDriver Name="MultiplexerDriver" PinSx="25 23 21 19" />
   <Output Name="COM1 LED" Pin="5" />
   <Output Name="COM2 LED" Pin="9" />
   <Output Name="COM3 LED" Pin="13" />
@@ -21,7 +20,6 @@
   <Output Name="PA LED" Pin="19" />
   <Output Name="MKR MUTE LED" Pin="23" />
   <Output Name="DME LED" Pin="31" />
-  <Output Name="ADF LED" Pin="29" />
   <Output Name="AUX LED" Pin="27" />
   <Output Name="MAN SQ LED" Pin="30" />
   <Output Name="PILOT LED" Pin="20" />
@@ -50,4 +48,5 @@
   <Button Name="PILOT" Pin="46" />
   <Button Name="DISP BKUP" Pin="42" />
   <Encoder Name="ENCDR INNER" PinLeft="38" PinRight="34" EncoderType="0" />
+  <Output Name="ADF LED" Pin="29" />
 </Config>

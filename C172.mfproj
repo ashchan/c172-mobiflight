@@ -577,7 +577,7 @@
         {
           "analog": {
             "onChange": {
-              "Command": "@ 100 * 1023 / (>B:LIGHTING_POTENTIOMETER_5_Set)",
+              "Command": "@ 100 * 1023 / (>B:LIGHTING_POTENTIOMETER_5_Set)\n@ 255 * 1023 / (>L:PFD BTN BACKLIGHT, Number)",
               "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             }
@@ -939,7 +939,7 @@
           "Source": {
             "SimConnectValue": {
               "UUID": "0",
-              "Value": "(L:PFD BTN BACKLIGHT, Number)",
+              "Value": "(A:CIRCUIT GENERAL PANEL ON, Bool)\n\nif{ (L:PFD BTN BACKLIGHT, Number) }\n\nels{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -955,8 +955,8 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "PFD BTN Backlight",
           "DeviceType": "Output",
+          "DeviceName": "PFD BTN Backlight",
           "GUID": "b4724107-2de0-4a01-9e75-9f1cdef36f88",
           "Active": true,
           "Name": "L:PFD BTN BACKLIGHT, Number",
@@ -996,7 +996,7 @@
           },
           "DeviceType": "InputAction",
           "GUID": "2cb93e90-7015-4408-8679-47bee14c0289",
-          "Active": true,
+          "Active": false,
           "Name": "A:LIGHT PANEL ON, Bool",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -1019,7 +1019,7 @@
           },
           "DeviceType": "-",
           "GUID": "7658a1c9-a5c3-455b-b2fe-ce3165d329ce",
-          "Active": true,
+          "Active": false,
           "Name": "L:PFD BTN BACKLIGHT CONTROL",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -1042,7 +1042,7 @@
           },
           "DeviceType": "-",
           "GUID": "1ce930af-535e-4905-95b5-35d7bc460bbe",
-          "Active": true,
+          "Active": false,
           "Name": "L:PFD TIMER 10S",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -1065,7 +1065,7 @@
           },
           "DeviceType": "-",
           "GUID": "5b68e766-922d-4b7c-a863-cc3d7ca2f036",
-          "Active": true,
+          "Active": false,
           "Name": "BTN BACKLIGHT CONTROL TIMER",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -1093,8 +1093,8 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "PFD LCD Backlight",
           "DeviceType": "Output",
+          "DeviceName": "PFD LCD Backlight",
           "GUID": "226bd676-0240-4cea-9d20-c0dd216e0f10",
           "Active": true,
           "Name": "PFD LCD BACKLIGHT Type 1",
@@ -1112,6 +1112,9 @@
                   "0.370000004768372": 126.0,
                   "2": 0.0
                 },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
                 "Active": true
               }
             ]
@@ -1137,8 +1140,8 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "PFD LCD Backlight",
           "DeviceType": "Output",
+          "DeviceName": "PFD LCD Backlight",
           "GUID": "a98ff873-54f7-4866-8623-07ee30237a12",
           "Active": false,
           "Name": "PFD LCD BACKLIGHT Type 2",
@@ -1156,6 +1159,9 @@
                   "0.370000004768372": 126.0,
                   "2": 255.0
                 },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
                 "Active": true
               }
             ]
@@ -2123,7 +2129,7 @@
             "Name": "PFD COM VOL"
           },
           "GUID": "5cc2c04e-6659-4044-b7d5-d9e4724f61be",
-          "Active": true,
+          "Active": false,
           "Name": "PFD COM VOL Encdr + BL",
           "Type": "InputConfigItem",
           "Controller": {
@@ -2139,8 +2145,8 @@
               "Type": "MSFS2020CustomInputAction"
             },
             "onRight": {
-              "Command": "(>H:AS1000_PFD_VOL_2_DEC)",
-              "PresetId": "0",
+              "Command": "(>H:AS1000_PFD_VOL_2_INC)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             }
           },
@@ -2149,7 +2155,7 @@
             "Name": "PFD COM VOL"
           },
           "GUID": "54c9bacf-8d07-4e73-abe8-c45f03ab7347",
-          "Active": false,
+          "Active": true,
           "Name": "PFD COM VOL Encdr only",
           "Type": "InputConfigItem",
           "Controller": {
@@ -2199,7 +2205,7 @@
             "Name": "PFD COM VOL Push"
           },
           "GUID": "1fea5d0b-3206-45b0-8914-d4b319adb611",
-          "Active": true,
+          "Active": false,
           "Name": "PFD COM Vol Push",
           "Type": "InputConfigItem",
           "Controller": {
@@ -2839,225 +2845,8 @@
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "0",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM TRANSMIT:1, bool) if{ \n   (L:VATSIM_PTT_PUSH, bool) if{ \n(E:SIMULATION TIME, second) 1.2 * near 2 % } els{ 1 } els{ 0 } }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM1 MIC LED",
-            "Pin": "COM1 MIC LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM1 MIC LED",
-          "GUID": "63267536-691e-414d-aa7a-0ec53f12e1a0",
-          "Active": true,
-          "Name": "COM1 MIC",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "159c0b98-de47-4f65-828a-59c8652d3852",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:1,bool) }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM1 LED",
-            "Pin": "COM1 LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM1 LED",
-          "GUID": "9ca9786b-d25b-483a-9188-45e23b2c1fa1",
-          "Active": true,
-          "Name": "COM1",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "57152500-0149-48f5-9ed0-9662b37908b7",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM TRANSMIT:2, bool) if{ \n   (L:VATSIM_PTT_PUSH, bool) if{ \n(E:SIMULATION TIME, second) 1.2 * near 2 % } els{ 1 } } els{ 0 } }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM2 MIC LED",
-            "Pin": "COM2 MIC LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM2 MIC LED",
-          "GUID": "449ae79a-eba0-4055-b0b4-962748f86834",
-          "Active": true,
-          "Name": "COM2 MIC",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "159c0b98-de47-4f65-828a-59c8652d3852",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:2,bool) }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM2 LED",
-            "Pin": "COM2 LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM2 LED",
-          "GUID": "09a05db0-0592-4bbe-97d2-716c06743d19",
-          "Active": true,
-          "Name": "COM2",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "d3575bc9-ec69-4079-a049-7fa9d3c392b5",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM TRANSMIT:3, bool) if{ \n   (L:VATSIM_PTT_PUSH, bool) if{ \n(E:SIMULATION TIME, second) 1.2 * near 2 % } els{ 1 } } els{ 0 } }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM3 MIC LED",
-            "Pin": "COM3 MIC LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM3 MIC LED",
-          "GUID": "4f0d258f-6e5b-4244-9d77-0a51062154e3",
-          "Active": true,
-          "Name": "COM3 MIC",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "159c0b98-de47-4f65-828a-59c8652d3852",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:3,bool) }",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "COM3 LED",
-            "Pin": "COM3 LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "COM3 LED",
-          "GUID": "9440fc2f-e5c5-4ec7-9050-cbe70569c38e",
-          "Active": true,
-          "Name": "COM3",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
               "UUID": "",
-              "Value": "",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "PA LED",
-            "Pin": "PA LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "PA LED",
-          "GUID": "47c84a57-05e2-4b3f-aa91-846afef9b200",
-          "Active": false,
-          "Name": "PA",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "-",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:CIRCUIT ON:1,bool) if{ (A:SPEAKER ACTIVE, Bool) } }",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:SPEAKER ACTIVE, Bool) } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3073,8 +2862,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "SPKR LED",
+          "DeviceType": "Output",
           "GUID": "5fd68296-87c4-43f1-ae57-dd519a1945ba",
           "Active": true,
           "Name": "SPKR",
@@ -3085,6 +2874,11 @@
           },
           "Modifiers": {
             "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
               {
                 "Type": "Comparison",
                 "Operand": "=",
@@ -3099,8 +2893,8 @@
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "1d491224-d2e8-4ed3-8fd4-8e7cbaaecdc0",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:CIRCUIT ON:1,bool) if{ (A:MARKER SOUND,bool) } }",
+              "UUID": "",
+              "Value": "(L:1:AS1000_MidCom_AUX_Active)",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3110,17 +2904,545 @@
             "Float64": 1.0
           },
           "Device": {
+            "Name": "AUX LED",
+            "Pin": "AUX LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "AUX LED",
+          "DeviceType": "Output",
+          "GUID": "c3f048e9-7591-48bb-956d-f1a7900e29e5",
+          "Active": true,
+          "Name": "AUX",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:1:AS1000_MidCom_MAN_SQ_Active)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "MAN SQ LED",
+            "Pin": "MAN SQ LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "MAN SQ LED",
+          "DeviceType": "Output",
+          "GUID": "e8167dbb-a0ad-4351-b70c-d9ecc39bd3dd",
+          "Active": true,
+          "Name": "MAN SQ",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:1:AS1000_MidCom_Play_Active)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PLAY LED",
+            "Pin": "PLAY LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "PLAY LED",
+          "DeviceType": "Output",
+          "GUID": "5a9bc2d0-fd22-42e9-9bb6-5d076e768ec0",
+          "Active": true,
+          "Name": "PLAY",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM TRANSMIT:1, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 0.0
+          },
+          "Device": {
+            "Name": "COM1 MIC LED",
+            "Pin": "COM1 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "63267536-691e-414d-aa7a-0ec53f12e1a0",
+          "Active": true,
+          "Name": "COM1 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM RECEIVE:1, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 LED",
+            "Pin": "COM1 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 LED",
+          "DeviceType": "Output",
+          "GUID": "9ca9786b-d25b-483a-9188-45e23b2c1fa1",
+          "Active": true,
+          "Name": "COM1",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "0",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM TRANSMIT:2, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM2 MIC LED",
+            "Pin": "COM2 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM2 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "449ae79a-eba0-4055-b0b4-962748f86834",
+          "Active": true,
+          "Name": "COM2 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM RECEIVE:2, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM2 LED",
+            "Pin": "COM2 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM2 LED",
+          "DeviceType": "Output",
+          "GUID": "09a05db0-0592-4bbe-97d2-716c06743d19",
+          "Active": true,
+          "Name": "COM2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM RECEIVE:3, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM3 MIC LED",
+            "Pin": "COM3 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM3 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "4f0d258f-6e5b-4244-9d77-0a51062154e3",
+          "Active": true,
+          "Name": "COM3 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:COM TRANSMIT:3, Bool) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM3 LED",
+            "Pin": "COM3 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM3 LED",
+          "DeviceType": "Output",
+          "GUID": "9440fc2f-e5c5-4ec7-9050-cbe70569c38e",
+          "Active": true,
+          "Name": "COM3",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:1:AS1000_MidCom_PA_Active)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PA LED",
+            "Pin": "PA LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "PA LED",
+          "DeviceType": "Output",
+          "GUID": "47c84a57-05e2-4b3f-aa91-846afef9b200",
+          "Active": true,
+          "Name": "PA",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:MARKER BEACON TEST MUTE, Bool)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 0.0
+          },
+          "Device": {
             "Name": "MKR MUTE LED",
             "Pin": "MKR MUTE LED",
             "Brightness": 255,
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "MKR MUTE LED",
+          "DeviceType": "Output",
           "GUID": "32374b7e-64e4-4f1b-9ebe-b8168c6474a2",
           "Active": true,
           "Name": "MKR MUTE",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "-",
+              "Value": "",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+            "Pin": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+          "DeviceType": "Output",
+          "GUID": "0e9bf040-569d-46af-bef4-a14f4c14f3a3",
+          "Active": false,
+          "Name": "All Lights",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "GMA",
@@ -3147,8 +3469,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "HI SENS LED",
+          "DeviceType": "Output",
           "GUID": "c5b95fab-7ff2-43cf-accc-d1525fbebfe8",
           "Active": true,
           "Name": "HI SENS",
@@ -3156,13 +3478,30 @@
           "Controller": {
             "Name": "GMA",
             "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
           }
         },
         {
           "Source": {
             "SimConnectValue": {
               "UUID": "",
-              "Value": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:DME SOUND, Bool) } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3178,22 +3517,39 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "DME LED",
+          "DeviceType": "Output",
           "GUID": "4293a273-cacf-428e-89dd-d18e40670659",
-          "Active": false,
+          "Active": true,
           "Name": "DME",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "GMA",
             "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "1",
+                "IfValue": "0",
+                "ElseValue": "1",
+                "Active": false
+              }
+            ]
           }
         },
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "71747e68-c78d-4f26-933c-ce5ae103454d",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:NAV SOUND:1,Bool) }",
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:NAV SOUND:1, Bool) } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3209,8 +3565,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "NAV1 LED",
+          "DeviceType": "Output",
           "GUID": "30d47750-adb1-4704-a1fd-58224ff9cee8",
           "Active": true,
           "Name": "NAV1",
@@ -3218,13 +3574,30 @@
           "Controller": {
             "Name": "GMA",
             "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
           }
         },
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "e2a2315a-0a68-4d26-8303-295dd2032722",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:CIRCUIT ON:1,bool) if{ (A:ADF SOUND:0,bool) (A:ADF SOUND:1,bool) or } }",
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:ADF SOUND, Bool) } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3240,8 +3613,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "ADF LED",
+          "DeviceType": "Output",
           "GUID": "d8ec3cdf-7e57-483d-ba79-0510d7111263",
           "Active": true,
           "Name": "ADF",
@@ -3249,13 +3622,30 @@
           "Controller": {
             "Name": "GMA",
             "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
           }
         },
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "71747e68-c78d-4f26-933c-ce5ae103454d",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:NAV SOUND:2,Bool) }",
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:NAV SOUND:2, Bool) } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3271,8 +3661,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "NAV2 LED",
+          "DeviceType": "Output",
           "GUID": "3d3a084d-13cd-4bcd-8674-ac10957fed2a",
           "Active": true,
           "Name": "NAV2",
@@ -3280,46 +3670,20 @@
           "Controller": {
             "Name": "GMA",
             "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "",
-              "Value": "",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "AUX LED",
-            "Pin": "AUX LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "AUX LED",
-          "GUID": "c3f048e9-7591-48bb-956d-f1a7900e29e5",
-          "Active": false,
-          "Name": "AUX",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
           },
           "Modifiers": {
             "Items": [
               {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
                 "Type": "Comparison",
-                "Operand": "=",
+                "Operand": "",
                 "Value": "",
-                "IfValue": "1",
-                "ElseValue": "0",
+                "IfValue": "",
+                "ElseValue": "",
                 "Active": false
               }
             ]
@@ -3329,93 +3693,7 @@
           "Source": {
             "SimConnectValue": {
               "UUID": "",
-              "Value": "",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "MAN SQ LED",
-            "Pin": "MAN SQ LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "MAN SQ LED",
-          "GUID": "e8167dbb-a0ad-4351-b70c-d9ecc39bd3dd",
-          "Active": false,
-          "Name": "MAN SQ",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          },
-          "Modifiers": {
-            "Items": [
-              {
-                "Type": "Comparison",
-                "Operand": "=",
-                "Value": "",
-                "IfValue": "1",
-                "ElseValue": "0",
-                "Active": false
-              }
-            ]
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "",
-              "Value": "",
-              "VarType": 2
-            },
-            "Type": "SimConnectSource"
-          },
-          "TestValue": {
-            "type": 1,
-            "Float64": 1.0
-          },
-          "Device": {
-            "Name": "PLAY LED",
-            "Pin": "PLAY LED",
-            "Brightness": 255,
-            "PwmMode": false,
-            "Type": "Output"
-          },
-          "DeviceType": "Output",
-          "DeviceName": "PLAY LED",
-          "GUID": "5a9bc2d0-fd22-42e9-9bb6-5d076e768ec0",
-          "Active": false,
-          "Name": "PLAY",
-          "Type": "OutputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          },
-          "Modifiers": {
-            "Items": [
-              {
-                "Type": "Comparison",
-                "Operand": "=",
-                "Value": "",
-                "IfValue": "1",
-                "ElseValue": "0",
-                "Active": false
-              }
-            ]
-          }
-        },
-        {
-          "Source": {
-            "SimConnectValue": {
-              "UUID": "0",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:INTERCOM MODE, Enum) 2 == }",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:INTERCOM MODE, Enum) 2 < (A:INTERCOM SYSTEM ACTIVE, Bool) and } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3431,8 +3709,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "PILOT LED",
+          "DeviceType": "Output",
           "GUID": "a2f6542b-def7-463d-a8b6-fadb8337b0af",
           "Active": true,
           "Name": "PILOT",
@@ -3443,6 +3721,11 @@
           },
           "Modifiers": {
             "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
               {
                 "Type": "Comparison",
                 "Operand": "=",
@@ -3457,8 +3740,8 @@
         {
           "Source": {
             "SimConnectValue": {
-              "UUID": "-",
-              "Value": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:INTERCOM MODE, Enum) 0 == }",
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (A:INTERCOM MODE, Enum) 0 > (A:INTERCOM SYSTEM ACTIVE, Bool) and } els{ 0 }",
               "VarType": 2
             },
             "Type": "SimConnectSource"
@@ -3474,8 +3757,8 @@
             "PwmMode": false,
             "Type": "Output"
           },
-          "DeviceType": "Output",
           "DeviceName": "COPILOT LED",
+          "DeviceType": "Output",
           "GUID": "84701350-ffce-4383-b097-2fa2b386bbfa",
           "Active": true,
           "Name": "COPILOT",
@@ -3486,6 +3769,11 @@
           },
           "Modifiers": {
             "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
               {
                 "Type": "Comparison",
                 "Operand": "=",
@@ -3498,15 +3786,116 @@
           }
         },
         {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (L:1:AS1000_MidCom_COM_Swap_Active) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 2 LED",
+            "Pin": "COM1 2 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 2 LED",
+          "DeviceType": "Output",
+          "GUID": "f4d53904-42a9-4786-9e7a-2d54b8f6a308",
+          "Active": true,
+          "Name": "COM 1/2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(A:CIRCUIT ON:1, Bool) if{ (L:1:AS1000_MidCom_COM_Tel_Active) } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "TEL LED",
+            "Pin": "TEL LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "TEL LED",
+          "DeviceType": "Output",
+          "GUID": "88e8726e-6534-4713-bacd-9eb279204a53",
+          "Active": true,
+          "Name": "TEL",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ 0 (>K:PILOT_TRANSMITTER_SET)\n(>H:AS1000_MID_COM_Mic_1_Push) 0 (>K:COM2_RECEIVE_SELECT) 1 (>K:COM1_RECEIVE_SELECT) 0 (>K:COM3_RECEIVE_SELECT)  }",
-              "PresetId": "201c7aa9-99e1-457e-8245-8581e6442663",
+              "Command": "1 (>B:AS1000_COM_1_MIC_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_1_MIC_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3524,13 +3913,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:1, Bool) if{ 0 } els{ 1 } (>K:COM1_RECEIVE_SELECT) }",
-              "PresetId": "aa94f937-f9e2-4767-80de-aa5da55c912c",
+              "Command": "1 (>B:AS1000_COM_1_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_1_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3548,13 +3942,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ 1 (>K:PILOT_TRANSMITTER_SET)\n1 (>K:COPILOT_TRANSMITTER_SET)\n(>H:AS1000_MID_COM_Mic_2_Push) 1 (>K:COM2_RECEIVE_SELECT) 0 (>K:COM1_RECEIVE_SELECT) 0 (>K:COM3_RECEIVE_SELECT) }",
-              "PresetId": "f75fea6e-10d5-44c8-a0c2-9f69134991cc",
+              "Command": "1 (>B:AS1000_COM_2_MIC_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_2_MIC_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3572,13 +3971,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:2, Bool) if{ 0 } els{ 1 } (>K:COM2_RECEIVE_SELECT)\n(>H:AS1000_MID_COM_2_Push) }",
-              "PresetId": "5c1c4147-2029-4666-8ca5-8368a007d71b",
+              "Command": "1 (>B:AS1000_COM_2_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_2_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3596,13 +4000,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ 2 (>K:PILOT_TRANSMITTER_SET)\n2 (>K:COPILOT_TRANSMITTER_SET)\n(>H:AS1000_MID_COM_Mic_3_Push) 0 (>K:COM2_RECEIVE_SELECT) 0 (>K:COM1_RECEIVE_SELECT) 1 (>K:COM3_RECEIVE_SELECT) }",
-              "PresetId": "352ddc27-9ecf-4ac5-93b2-05f8692fda9c",
+              "Command": "1 (>B:AS1000_COM_3_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_3_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3620,13 +4029,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:CIRCUIT GENERAL PANEL ON,Bool) if{ (A:COM RECEIVE:3, Bool) if{ 0 } els{ 1 } (>K:COM3_RECEIVE_SELECT)\n(>H:AS1000_MID_COM_Mic_3_Push) }",
-              "PresetId": "352ddc27-9ecf-4ac5-93b2-05f8692fda9c",
+              "Command": "1 (>B:AS1000_COM_3_MIC_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_3_MIC_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3644,13 +4058,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_TEL_Push)",
-              "PresetId": "b1f33e1c-c369-417c-8aa6-4f1fafd3fb4c",
+              "Command": "1 (>B:AS1000_COM_TEL_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_TEL_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3668,13 +4087,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_COM_Swap_1_2_Push)",
-              "PresetId": "f172890f-7552-44a7-a8a4-85f9760c9547",
+              "Command": "1 (>B:AS1000_COM_SWAP_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_SWAP_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3692,13 +4116,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_PA_Push)",
-              "PresetId": "bc5b5370-3a46-41a1-a65a-2f57cd18a2c9",
+              "Command": "1 (>B:AS1000_PA_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_PA_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3716,13 +4145,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:TOGGLE_SPEAKER)\n(>H:AS1000_MID_SPKR_Push)",
-              "PresetId": "3f02d528-b3a6-434a-8e1e-cc51dc247ef0",
+              "Command": "1 (>B:AS1000_SPEAKER_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_SPEAKER_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3740,13 +4174,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:MARKER_BEACON_TEST_MUTE)\n(>H:AS1000_MID_MKR_Mute_Push)",
-              "PresetId": "485d9976-13b1-4518-bca0-0a939c39c563",
+              "Command": "1 (>B:AS1000_MARKERMUTE_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_MARKERMUTE_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3764,13 +4203,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_HI_SENS_Push)",
-              "PresetId": "5fa308d7-3cb6-4f45-a51f-b897a8781c5c",
+              "Command": "1 (>B:AS1000_MARKERSENSITIVITYHIGH_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_MARKERSENSITIVITYHIGH_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3788,13 +4232,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:RADIO_DME1_IDENT_TOGGLE) \n(>H:AS1000_MID_DME_Push) ",
-              "PresetId": "a6cac2a5-4ba9-4630-bee6-163df9597ac6",
+              "Command": "1 (>B:AS1000_DME_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_DME_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3812,13 +4261,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:RADIO_VOR1_IDENT_TOGGLE) \n(>H:AS1000_MID_NAV_1_Push)",
-              "PresetId": "e63740c5-aaa4-43da-a9c2-b9ca5f4b940b",
+              "Command": "1 (>B:AS1000_NAV_1_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_NAV_1_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3836,13 +4290,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:RADIO_ADF_IDENT_TOGGLE) \n(>H:AS1000_MID_ADF_Push)",
-              "PresetId": "11df6e76-92d7-4ef6-b5cb-fd5ef519293b",
+              "Command": "1 (>B:AS1000_ADF_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_ADF_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3860,13 +4319,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>K:RADIO_VOR2_IDENT_TOGGLE) \n(>H:AS1000_MID_NAV_2_Push) ",
-              "PresetId": "d8bf8ebc-c82f-48bf-bf26-49563c67b80b",
+              "Command": "1 (>B:AS1000_NAV_2_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_NAV_2_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3884,8 +4348,13 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_AUX_Push)",
-              "PresetId": "6d8da6fe-9032-45b7-b484-4d650af74d07",
+              "Command": "1 (>B:AS1000_AUX_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            },
+            "onRelease": {
+              "Command": "0 (>B:AS1000_AUX_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
@@ -3908,13 +4377,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_MAN_SQ_Push)",
-              "PresetId": "3efa54c9-7c77-456e-8084-60692b0ab617",
+              "Command": "1 (>B:AS1000_MAN_SQ_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_MAN_SQ_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3932,13 +4406,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_Play_Push)",
-              "PresetId": "12b4e25f-c0a3-4dac-a256-cde509a008ff",
+              "Command": "1 (>B:AS1000_PLAY_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_PLAY_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3956,13 +4435,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_Isolate_Pilot_Push) \n(A:INTERCOM MODE, Enum) 0 == (A:INTERCOM SYSTEM ACTIVE, Bool) and if{ (>K:TOGGLE_ICS) } els{ \n (A:INTERCOM SYSTEM ACTIVE, Bool) ! if{ \n   (>K:TOGGLE_ICS) \n   0 (>K:INTERCOM_MODE_SET) } els{ \n  1 2 0 3 (A:INTERCOM MODE, Enum) case (>K:INTERCOM_MODE_SET) } } ",
-              "PresetId": "14a69e53-09e3-491b-9a2e-7ca8415a4d44",
+              "Command": "1 (>B:AS1000_ISOLATEPILOT_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_ISOLATEPILOT_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -3980,13 +4464,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(>H:AS1000_MID_Isolate_Copilot_Push) \n(A:INTERCOM MODE, Enum) 2 == (A:INTERCOM SYSTEM ACTIVE, Bool) and if{ (>K:TOGGLE_ICS) } \nels{ (A:INTERCOM SYSTEM ACTIVE, Bool) ! if{ \n(>K:TOGGLE_ICS) 2 (>K:INTERCOM_MODE_SET) } \nels{ 2 0 1 3 (A:INTERCOM MODE, Enum) case (>K:INTERCOM_MODE_SET) } } ",
-              "PresetId": "6b92978f-9913-43ae-a0b4-c97b5415c198",
+              "Command": "1 (>B:AS1000_ISOLATECOPILOT_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_ISOLATECOPILOT_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -4004,13 +4493,18 @@
         {
           "button": {
             "onPress": {
-              "Command": "(L:AS1000_MID_Display_Backup_Active) ! (>L:AS1000_MID_Display_Backup_Active)",
-              "PresetId": "898546ea-3734-468b-b76d-f8188c45c436",
+              "Command": "1 (>B:AS1000_DISPLAYBACKUP_MIDCOM_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_DISPLAYBACKUP_MIDCOM_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
@@ -4028,13 +4522,13 @@
         {
           "encoder": {
             "onLeft": {
-              "Command": "(A:AUDIO PANEL VOLUME, percent) -- 0 max (>K:AUDIO_PANEL_VOLUME_SET) ",
-              "PresetId": "3b2d0943-e9c2-46f8-81fa-5a1c4d39c981",
+              "Command": "0.2 (>B:AS1000_AUDIOPANELVOLUME_MIDCOM_Dec)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "onRight": {
-              "Command": "(A:AUDIO PANEL VOLUME, percent) ++ 100 min (>K:AUDIO_PANEL_VOLUME_SET) ",
-              "PresetId": "46a09492-9226-4b3c-a77c-a2dcd63821fa",
+              "Command": "0.2 (>B:AS1000_AUDIOPANELVOLUME_MIDCOM_Inc)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             }
           },
@@ -4054,13 +4548,13 @@
         {
           "encoder": {
             "onLeft": {
-              "Command": "(>H:AS1000_MID_Pass_Copilot_DEC)",
-              "PresetId": "9173f310-99b6-4130-933c-e8a1568675f2",
+              "Command": "1 (>B:AS1000_AUDIOPANEL_PASS_COPILOT_MIDCOM_Dec)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "onRight": {
-              "Command": "(>H:AS1000_MID_Pass_Copilot_INC)",
-              "PresetId": "f3d4b1f9-96a3-4a8f-863f-a058a3bafaad",
+              "Command": "1 (>B:AS1000_AUDIOPANEL_PASS_COPILOT_MIDCOM_Inc)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             }
           },
@@ -4071,31 +4565,6 @@
           "GUID": "fb5a6cfa-be39-4f51-ba54-8b88bdb0a9d5",
           "Active": true,
           "Name": "COPILOT ENCDR",
-          "Type": "InputConfigItem",
-          "Controller": {
-            "Name": "GMA",
-            "Serial": "SN-830-A75"
-          }
-        },
-        {
-          "button": {
-            "onPress": {
-              "Command": "1 (>L:VATSIM_PTT_PUSH,number)",
-              "PresetId": "0",
-              "Type": "MSFS2020CustomInputAction"
-            },
-            "onRelease": {
-              "Command": "0 (>L:VATSIM_PTT_PUSH,number)",
-              "PresetId": "0",
-              "Type": "MSFS2020CustomInputAction"
-            },
-            "LongReleaseDelay": 350,
-            "HoldDelay": 350,
-            "RepeatDelay": 0
-          },
-          "GUID": "868c48c6-c9d0-4561-a47d-705adb9fc6b8",
-          "Active": false,
-          "Name": "VATSIM PTT",
           "Type": "InputConfigItem",
           "Controller": {
             "Name": "GMA",
@@ -4129,10 +4598,10 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "MFD BTN Backlight",
           "DeviceType": "Output",
+          "DeviceName": "MFD BTN Backlight",
           "GUID": "0329ed87-677c-43b8-87df-54fa367ac4cb",
-          "Active": true,
+          "Active": false,
           "Name": "L:MFD BTN BACKLIGHT, Number",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -4170,7 +4639,7 @@
           },
           "DeviceType": "InputAction",
           "GUID": "c769d205-d1e9-42f4-80a6-439eb63012a6",
-          "Active": true,
+          "Active": false,
           "Name": "A:LIGHT PANEL ON, Bool",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -4193,7 +4662,7 @@
           },
           "DeviceType": "-",
           "GUID": "0dc3e185-c596-4387-86a0-b482e9bbc5ad",
-          "Active": true,
+          "Active": false,
           "Name": "L:MFD BTN BACKLIGHT CONTROL",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -4216,7 +4685,7 @@
           },
           "DeviceType": "-",
           "GUID": "1a6d783b-f653-4748-b0e2-de8826026084",
-          "Active": true,
+          "Active": false,
           "Name": "L:MFD TIMER 10S",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -4239,7 +4708,7 @@
           },
           "DeviceType": "-",
           "GUID": "2d375cf8-caba-4679-9773-62eedacd5f46",
-          "Active": true,
+          "Active": false,
           "Name": "BTN BACKLIGHT CONTROL TIMER",
           "Type": "OutputConfigItem",
           "Controller": {
@@ -4267,8 +4736,8 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "MFD LCD Backlight",
           "DeviceType": "Output",
+          "DeviceName": "MFD LCD Backlight",
           "GUID": "d25aee8b-5d22-4953-b5c6-0310e30dca92",
           "Active": true,
           "Name": "MFD LCD BACKLIGHT Type 1",
@@ -4286,6 +4755,9 @@
                   "0.370000004768372": 126.0,
                   "2": 0.0
                 },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
                 "Active": true
               }
             ]
@@ -4311,8 +4783,8 @@
             "PwmMode": true,
             "Type": "Output"
           },
-          "DeviceName": "MFD LCD Backlight",
           "DeviceType": "Output",
+          "DeviceName": "MFD LCD Backlight",
           "GUID": "830359d5-8b29-436c-a7fb-6797ce068216",
           "Active": false,
           "Name": "MFD LCD BACKLIGHT Type 2",
@@ -4330,6 +4802,9 @@
                   "0.370000004768372": 126.0,
                   "2": 255.0
                 },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
                 "Active": true
               }
             ]
@@ -5297,7 +5772,7 @@
             "Name": "MFD COM VOL"
           },
           "GUID": "66649cdb-c602-4cfb-a051-b44cfe133c1f",
-          "Active": true,
+          "Active": false,
           "Name": "MFD COM VOL Encdr + BL",
           "Type": "InputConfigItem",
           "Controller": {
@@ -5313,8 +5788,8 @@
               "Type": "MSFS2020CustomInputAction"
             },
             "onRight": {
-              "Command": "(>H:AS1000_MFD_VOL_2_DEC)",
-              "PresetId": "0",
+              "Command": "(>H:AS1000_MFD_VOL_2_INC)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             }
           },
@@ -5323,7 +5798,7 @@
             "Name": "MFD COM VOL"
           },
           "GUID": "80ecf1d3-34f2-4591-8bd6-2b956bc06ab7",
-          "Active": false,
+          "Active": true,
           "Name": "MFD COM VOL Encdr only",
           "Type": "InputConfigItem",
           "Controller": {
@@ -5373,7 +5848,7 @@
             "Name": "MFD COM VOL Push"
           },
           "GUID": "1186b4e6-c15a-40ed-8eca-d7c97b36c5cc",
-          "Active": true,
+          "Active": false,
           "Name": "MFD COM Vol Push",
           "Type": "InputConfigItem",
           "Controller": {
