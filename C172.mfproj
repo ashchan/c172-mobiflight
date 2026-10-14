@@ -1262,20 +1262,25 @@
         {
           "button": {
             "onPress": {
-              "Command": "",
-              "PresetId": "-",
+              "Command": "1 (>B:AS1000_NAV_ID_PUSH_PFD_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_NAV_ID_PUSH_PFD_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
             "Name": "PFD MUX1:0"
           },
           "GUID": "3301f0e6-9449-4d2b-9acf-c762571e360d",
-          "Active": false,
+          "Active": true,
           "Name": "PFD NAV VOL Push",
           "Type": "InputConfigItem",
           "Controller": {
@@ -2192,20 +2197,25 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:LIGHT PANEL ON, Bool) if{ (L:PFD BTN BACKLIGHT CONTROL,Bool) ! (>L:PFD BTN BACKLIGHT CONTROL,Bool)\n(E:SIMULATION TIME,Seconds) 5 + (>L:PFD TIMER 10S) }",
-              "PresetId": "0",
+              "Command": "1 (>B:AS1000_COM_SQUELCH_PUSH_PFD_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_SQUELCH_PUSH_PFD_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
             "Name": "PFD COM VOL Push"
           },
           "GUID": "1fea5d0b-3206-45b0-8914-d4b319adb611",
-          "Active": false,
+          "Active": true,
           "Name": "PFD COM Vol Push",
           "Type": "InputConfigItem",
           "Controller": {
@@ -4905,20 +4915,25 @@
         {
           "button": {
             "onPress": {
-              "Command": "",
-              "PresetId": "-",
+              "Command": "1 (>B:AS1000_NAV_ID_PUSH_MFD_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_NAV_ID_PUSH_MFD_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
             "Name": "MFD MUX1:0"
           },
           "GUID": "854dc9d0-005f-4461-9338-41b9a0590ef4",
-          "Active": false,
+          "Active": true,
           "Name": "MFD NAV VOL Push",
           "Type": "InputConfigItem",
           "Controller": {
@@ -5835,20 +5850,25 @@
         {
           "button": {
             "onPress": {
-              "Command": "(A:LIGHT PANEL ON, Bool) if{ (L:MFD BTN BACKLIGHT CONTROL,Bool) ! (>L:MFD BTN BACKLIGHT CONTROL,Bool)\n(E:SIMULATION TIME,Seconds) 5 + (>L:MFD TIMER 10S) }",
-              "PresetId": "0",
+              "Command": "1 (>B:AS1000_COM_SQUELCH_PUSH_MFD_Set)",
+              "PresetId": "",
               "Type": "MSFS2020CustomInputAction"
             },
             "LongReleaseDelay": 350,
             "HoldDelay": 350,
-            "RepeatDelay": 0
+            "RepeatDelay": 0,
+            "onRelease": {
+              "Command": "0 (>B:AS1000_COM_SQUELCH_PUSH_MFD_Set)",
+              "PresetId": "",
+              "Type": "MSFS2020CustomInputAction"
+            }
           },
           "Device": {
             "Type": "Button",
             "Name": "MFD COM VOL Push"
           },
           "GUID": "1186b4e6-c15a-40ed-8eca-d7c97b36c5cc",
-          "Active": false,
+          "Active": true,
           "Name": "MFD COM Vol Push",
           "Type": "InputConfigItem",
           "Controller": {
