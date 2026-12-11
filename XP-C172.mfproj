@@ -1,0 +1,6320 @@
+{
+  "Name": "XP-C172",
+  "ConfigFiles": [
+    {
+      "Label": "Main",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input"
+          },
+          "GUID": "f8bae960-d6a4-4383-9700-22ffe0bfca95",
+          "Active": false,
+          "Name": "SW/CB Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 1"
+          },
+          "GUID": "ca41e88a-2b2f-4282-be0d-a32f232cc85d",
+          "Active": false,
+          "Name": "STBY IND Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 2"
+          },
+          "GUID": "620237af-9472-4f12-acbf-5d37a222882d",
+          "Active": false,
+          "Name": "PEDESTAL Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 3"
+          },
+          "GUID": "62e608cf-8936-4243-a843-bb2df3c53620",
+          "Active": false,
+          "Name": "AVIONICS Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Output",
+            "Pin": "Output",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "Output",
+          "GUID": "cf10e12b-b927-4d91-be86-0c20051f64e6",
+          "Active": false,
+          "Name": "STDBY BATT TEST LED",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Output 1",
+            "Pin": "Output 1",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "Output 1",
+          "GUID": "580db871-01e6-4463-a8e3-6a37d4915c2e",
+          "Active": false,
+          "Name": "ELT LED",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "2",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": true
+              },
+              {
+                "Type": "Blink",
+                "BlinkValue": "0",
+                "OnOffSequence": [
+                  150,
+                  150
+                ],
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 10"
+          },
+          "GUID": "412a414b-8084-42f7-958f-e5e90fbe3453",
+          "Active": false,
+          "Name": "ELT ON",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 2"
+          },
+          "GUID": "89857221-6946-4c1f-a6f6-8f838858ccea",
+          "Active": false,
+          "Name": "STBY BATT ON",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 4"
+          },
+          "GUID": "b2f33abc-b15b-4c1e-b4d3-d9f34801d967",
+          "Active": false,
+          "Name": "STDBY BATT TEST",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/beacon_lights_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/beacon_lights_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 9"
+          },
+          "GUID": "9c045b16-5e84-40e8-9fb2-e8e19f7fd9a5",
+          "Active": true,
+          "Name": "BEACON LIGHT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/landing_lights_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/landing_lights_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 6"
+          },
+          "GUID": "495da851-3b5b-43cd-aee6-7f61e538c9af",
+          "Active": true,
+          "Name": "LAND LIGHT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/taxi_lights_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/taxi_lights_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button"
+          },
+          "GUID": "f366e644-892f-4fa3-bc9d-df8c7f15e91b",
+          "Active": true,
+          "Name": "TAXI LIGHT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/nav_lights_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/nav_lights_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 8"
+          },
+          "GUID": "ae0250ae-961f-44da-9362-65dbbd766ed4",
+          "Active": true,
+          "Name": "NAV LIGHT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/strobe_lights_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/lights/strobe_lights_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 3"
+          },
+          "GUID": "2da4247a-8f73-4715-bbd0-66822fe0e67b",
+          "Active": true,
+          "Name": "STROBE LIGHT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/fuel/fuel_pump_1_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/fuel/fuel_pump_1_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 5"
+          },
+          "GUID": "a6a80b40-b901-4b73-bb32-d29b88f900ae",
+          "Active": true,
+          "Name": "FUEL PUMP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/ice/pitot_heat0_on",
+              "Expression": ""
+            },
+            "onRelease": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/ice/pitot_heat0_off",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 1"
+          },
+          "GUID": "7dbc0638-96ef-43d8-b2c5-974fafa24f2d",
+          "Active": true,
+          "Name": "PITOT HEAT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 7"
+          },
+          "GUID": "b12896ff-a9b5-48fb-bf98-aabf59bcafda",
+          "Active": false,
+          "Name": "CABIN PWR 12V",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/flightmodel2/controls/flap1_deploy_ratio"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 255.0
+          },
+          "Device": {
+            "Name": "Servo",
+            "Address": "Servo",
+            "Min": "0",
+            "Max": "255",
+            "MaxRotationPercent": "22",
+            "Type": "Servo"
+          },
+          "DeviceType": "Servo",
+          "DeviceName": "Servo",
+          "GUID": "7d6c9543-a15a-417c-b8f6-e4677ec36492",
+          "Active": true,
+          "Name": "FLAP INDICATOR",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$ * 100",
+                "Active": true
+              },
+              {
+                "Type": "Interpolation",
+                "Values": {
+                  "0": 0.0,
+                  "100": 255.0
+                },
+                "Count": 2,
+                "Max": 255.0,
+                "Min": 0.0,
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "analog": {},
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input"
+          },
+          "GUID": "a1edef78-8b0f-4b0a-b063-2e4348da09b3",
+          "Active": false,
+          "Name": "SW/CB PANELS Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "analog": {
+            "onChange": {
+              "Type": "VariableInputAction",
+              "Variable": {
+                "Name": "XP C172 Standby Lighting",
+                "TYPE": "number",
+                "Number": 0,
+                "Text": "",
+                "Expression": "@/1023.0"
+              }
+            }
+          },
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 1"
+          },
+          "GUID": "c8e4263c-f345-424f-8759-6f7c98a98796",
+          "Active": true,
+          "Name": "STBY IND Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "analog": {},
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 2"
+          },
+          "GUID": "28611732-18e7-42d7-a1a2-3f5101f4c845",
+          "Active": false,
+          "Name": "PEDESTAL Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        },
+        {
+          "analog": {
+            "onChange": {
+              "Type": "VariableInputAction",
+              "Variable": {
+                "Name": "XP C172 Avionics Lighting",
+                "TYPE": "number",
+                "Number": 0,
+                "Text": "",
+                "Expression": "@/1023.0"
+              }
+            }
+          },
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "Analog Input 3"
+          },
+          "GUID": "0af4d32a-dccf-423a-b561-e1e8e80bb3ad",
+          "Active": true,
+          "Name": "AVIONICS Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 Controls",
+            "Serial": "SN-9FB-4DA"
+          }
+        }
+      ]
+    },
+    {
+      "Label": "Hub",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "Type": "VariableSource",
+            "MobiFlightVariable": {
+              "Name": "XP C172 Standby Lighting",
+              "TYPE": "number",
+              "Number": 0,
+              "Text": "",
+              "Expression": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 8,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "253449a1-0e4c-4a69-bcef-be6d01ececd9",
+          "Active": true,
+          "Name": "Hub Instrument Lighting",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$ * 100",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/gauges/indicators/altitude_ft_stby"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 0,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "de671e90-7917-4638-9c38-043649b09964",
+          "Active": true,
+          "Name": "Hub Altitude",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_stby"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 1,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "97721af1-2f89-435c-8f88-ebd88c11a5ec",
+          "Active": true,
+          "Name": "Hub Baro",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/gauges/indicators/airspeed_kts_stby"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 2,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "4eb1d315-2e5c-4a34-a7a3-11f4048dffb2",
+          "Active": true,
+          "Name": "Hub Airspeed",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/gauges/indicators/pitch_vacuum_deg_pilot"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 3,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "925b4e77-8e4f-4806-afaf-0ad17d5b2352",
+          "Active": true,
+          "Name": "Hub Pitch",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/gauges/indicators/roll_vacuum_deg_pilot"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 4,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "3fb2d3e1-aee6-4c84-86fa-50ff3da65200",
+          "Active": true,
+          "Name": "Hub Bank",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 5,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "78f288a9-40fa-43b5-93d0-93602ee6261e",
+          "Active": false,
+          "Name": "Hub Airspeed Tape",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 6,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "53b64c03-ff7d-463d-bfa7-c797ebccccea",
+          "Active": false,
+          "Name": "Hub Attitude Plane Symbol",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/annunciators/low_vacuum"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "Sixpack",
+            "CustomName": "Sixpack",
+            "MessageType": 7,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "Sixpack",
+          "GUID": "95998759-18d4-4a52-b01e-1f5afad5f2ee",
+          "Active": true,
+          "Name": "Hub Attitude Fail Flag",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/instruments/barometer_stby_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/instruments/barometer_stby_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "ALT_BARO"
+          },
+          "GUID": "913cac5d-ca66-406d-a779-f57c123dffd5",
+          "Active": true,
+          "Name": "Hub Altimeter Baro Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "AIRSPEED_TAPE"
+          },
+          "GUID": "35a5c6bc-7a58-407c-965a-824b05d8606d",
+          "Active": false,
+          "Name": "Hub Airspeed Calibration Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "ATTITUDE_REF"
+          },
+          "GUID": "fd154b52-d47d-4075-b0f5-fd836b7e546e",
+          "Active": false,
+          "Name": "Hub Attitude Reference Knob",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "C172 ESP Hub",
+            "Serial": "SN-D00FDC1D0470"
+          }
+        }
+      ]
+    },
+    {
+      "Label": "PFD",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "Type": "VariableSource",
+            "MobiFlightVariable": {
+              "Name": "XP C172 Avionics Lighting",
+              "TYPE": "number",
+              "Number": 0,
+              "Text": "",
+              "Expression": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PFD BTN Backlight",
+            "Pin": "PFD BTN Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "PFD BTN Backlight",
+          "GUID": "b4724107-2de0-4a01-9e75-9f1cdef36f88",
+          "Active": true,
+          "Name": "L:PFD BTN BACKLIGHT, Number",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$ * 255",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "InputAction",
+          "GUID": "2cb93e90-7015-4408-8679-47bee14c0289",
+          "Active": false,
+          "Name": "A:LIGHT PANEL ON, Bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "7658a1c9-a5c3-455b-b2fe-ce3165d329ce",
+          "Active": false,
+          "Name": "L:PFD BTN BACKLIGHT CONTROL",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "1ce930af-535e-4905-95b5-35d7bc460bbe",
+          "Active": false,
+          "Name": "L:PFD TIMER 10S",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "5b68e766-922d-4b7c-a863-cc3d7ca2f036",
+          "Active": false,
+          "Name": "BTN BACKLIGHT CONTROL TIMER",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PFD LCD Backlight",
+            "Pin": "PFD LCD Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "PFD LCD Backlight",
+          "GUID": "226bd676-0240-4cea-9d20-c0dd216e0f10",
+          "Active": false,
+          "Name": "PFD LCD BACKLIGHT Type 1",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Interpolation",
+                "Values": {
+                  "0": 255.0,
+                  "0.370000004768372": 126.0,
+                  "2": 0.0
+                },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PFD LCD Backlight",
+            "Pin": "PFD LCD Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "PFD LCD Backlight",
+          "GUID": "a98ff873-54f7-4866-8623-07ee30237a12",
+          "Active": false,
+          "Name": "PFD LCD BACKLIGHT Type 2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Interpolation",
+                "Values": {
+                  "0": 0.0,
+                  "0.370000004768372": 126.0,
+                  "2": 255.0
+                },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "87d6fd1f-fad2-481f-a93f-b265c86a1e36",
+          "Active": false,
+          "Name": "PFD PAN UP",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "e4101cdc-439c-4fcf-814f-1dc0635ec615",
+          "Active": false,
+          "Name": "PFD PAN DN",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "db01d70a-f7d4-4c0a-9f4f-5ad6f4026bf9",
+          "Active": false,
+          "Name": "PFD PAN LT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "ff3bb38e-3feb-428d-b069-c903013345b3",
+          "Active": false,
+          "Name": "PFD PAN RT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nvol",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:0"
+          },
+          "GUID": "3301f0e6-9449-4d2b-9acf-c762571e360d",
+          "Active": true,
+          "Name": "PFD NAV VOL Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nvol_dn",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nvol_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD NAV VOL"
+          },
+          "GUID": "faaf214c-db75-4ef5-bc97-5955e11a9bb6",
+          "Active": true,
+          "Name": "PFD NAV VOL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav_ff",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:1"
+          },
+          "GUID": "55fe2dde-1917-45b5-8484-21b559b276f3",
+          "Active": true,
+          "Name": "PFD NAV Flip Flop",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD NAV OUT"
+          },
+          "GUID": "a812045c-3d9f-4f9e-a0b5-9ce8e6c41875",
+          "Active": true,
+          "Name": "PFD NAV OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD NAV IN"
+          },
+          "GUID": "8e76fc5d-a30f-4637-a918-2d1864bc893b",
+          "Active": true,
+          "Name": "PFD NAV IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:2"
+          },
+          "GUID": "d1a9660c-9a24-4dbe-9fdc-80d2c7f3d1a7",
+          "Active": true,
+          "Name": "PFD NAV Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_hdg_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_hdg_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD HDG Encdr"
+          },
+          "GUID": "84127546-1b15-44c1-8a1c-fd1a4a3ad040",
+          "Active": true,
+          "Name": "PFD HDG Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_hdg_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD HDG Push"
+          },
+          "GUID": "d6fe0210-75b1-4397-9e07-687f049d1f05",
+          "Active": true,
+          "Name": "PFD HDG Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_ap",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD AP"
+          },
+          "GUID": "968a092a-a95a-463a-900c-154389ecc6d0",
+          "Active": true,
+          "Name": "PFD AP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fd",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD FD"
+          },
+          "GUID": "cabb48ab-906b-4678-9d8a-8c0316a9f714",
+          "Active": true,
+          "Name": "PFD FD",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_hdg",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD HDG"
+          },
+          "GUID": "3e393f69-82ca-4326-b8c9-d7a5832dab70",
+          "Active": true,
+          "Name": "PFD HDG",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_alt",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD ALT"
+          },
+          "GUID": "478693c9-de71-41ad-b6f0-e1c7c69b8819",
+          "Active": true,
+          "Name": "PFD ALT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nav",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD NAV"
+          },
+          "GUID": "1a464572-d7e5-42f2-99cd-d64986384d3d",
+          "Active": true,
+          "Name": "PFD NAV",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_vnv",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD VNV"
+          },
+          "GUID": "e4c3678d-3977-45fe-8982-d57d1e561edc",
+          "Active": true,
+          "Name": "PFD VNV",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_apr",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD APR"
+          },
+          "GUID": "2fe9bf40-aa50-4ad2-9eca-2cd1d0340016",
+          "Active": true,
+          "Name": "PFD APR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_bc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD BC"
+          },
+          "GUID": "b3b54b27-6ac0-418e-a341-7342e3ef8516",
+          "Active": true,
+          "Name": "PFD BC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_vs",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD VS"
+          },
+          "GUID": "f740f9a0-8bf0-4def-82ab-39ef3dc2b5ae",
+          "Active": true,
+          "Name": "PFD VS",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_flc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD FLC"
+          },
+          "GUID": "30aadf3a-2b63-4137-abba-e240dc73d88f",
+          "Active": true,
+          "Name": "PFD FLC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nose_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD NOSE UP"
+          },
+          "GUID": "576be593-8ffd-4369-a631-f53a5cbb8eaa",
+          "Active": true,
+          "Name": "PFD NOSE UP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_nose_down",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD NOSE DN"
+          },
+          "GUID": "14670a40-2bc6-431a-b112-565a65acf4fb",
+          "Active": true,
+          "Name": "PFD NOSE DN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_alt_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_alt_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD ALT OUT"
+          },
+          "GUID": "6d1d88a4-28c0-472b-9461-0b6fea897555",
+          "Active": true,
+          "Name": "PFD ALT OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_alt_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_alt_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD ALT IN"
+          },
+          "GUID": "0f511534-6aa5-4e87-89a0-ebbd4ffc96a6",
+          "Active": true,
+          "Name": "PFD ALT IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/autopilot/altitude_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:3"
+          },
+          "GUID": "8cba8216-0077-4c8d-bdb5-b88e78dbeaec",
+          "Active": true,
+          "Name": "PFD ALT Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:4"
+          },
+          "GUID": "c3287b01-bf56-439c-a1c2-59bc7a3034db",
+          "Active": true,
+          "Name": "PFD Soft Key 1",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey2",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:5"
+          },
+          "GUID": "b03b1bc5-d983-4b36-81a1-67edc5bbeba8",
+          "Active": true,
+          "Name": "PFD Soft Key 2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey3",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:6"
+          },
+          "GUID": "4c5e4f8c-7fa3-4885-9c3e-81d9ac8fb229",
+          "Active": true,
+          "Name": "PFD Soft Key 3",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey4",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:7"
+          },
+          "GUID": "78bb231e-21a3-499f-ba90-5055f80ebb6a",
+          "Active": true,
+          "Name": "PFD Soft Key 4",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey5",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:8"
+          },
+          "GUID": "b7675106-9d1f-4cab-8cf0-3de5108cf7b7",
+          "Active": true,
+          "Name": "PFD Soft Key 5",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey6",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:9"
+          },
+          "GUID": "67384044-f5c7-4c8b-8398-8a86017594cd",
+          "Active": true,
+          "Name": "PFD Soft Key 6",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey7",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:10"
+          },
+          "GUID": "dcd52658-ec0f-4b8b-b2a6-d0cca2e2a1db",
+          "Active": true,
+          "Name": "PFD Soft Key 7",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey8",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:11"
+          },
+          "GUID": "922ce95c-8252-4994-a941-b34afd57232e",
+          "Active": true,
+          "Name": "PFD Soft Key 8",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey9",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:12"
+          },
+          "GUID": "33f151c5-fcab-49c8-b5b4-238cfdd3bc7e",
+          "Active": true,
+          "Name": "PFD Soft Key 9",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey10",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:13"
+          },
+          "GUID": "20f4ed06-8fdc-4708-965b-3a2e322e17d0",
+          "Active": true,
+          "Name": "PFD Soft Key 10",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey11",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:14"
+          },
+          "GUID": "8e2b8e8a-f99f-4768-8f6c-2c1e0b3b3afc",
+          "Active": true,
+          "Name": "PFD Soft Key 11",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_softkey12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MUX1:15"
+          },
+          "GUID": "72a077bb-941c-4aa6-b632-3ee679e6df31",
+          "Active": true,
+          "Name": "PFD Soft Key 12",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD COM VOL"
+          },
+          "GUID": "5cc2c04e-6659-4044-b7d5-d9e4724f61be",
+          "Active": false,
+          "Name": "PFD COM VOL Encdr + BL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_cvol_dn",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_cvol_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD COM VOL"
+          },
+          "GUID": "54c9bacf-8d07-4e73-abe8-c45f03ab7347",
+          "Active": true,
+          "Name": "PFD COM VOL Encdr only",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD COM VOL"
+          },
+          "GUID": "428dc701-8f16-4c16-bed6-aae5d936d10a",
+          "Active": false,
+          "Name": "PFD BTN BACKLIGHT Custom Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_cvol",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD COM VOL Push"
+          },
+          "GUID": "1fea5d0b-3206-45b0-8914-d4b319adb611",
+          "Active": true,
+          "Name": "PFD COM Vol Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com_ff",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD COM Flip Flop"
+          },
+          "GUID": "8254fa92-96b9-4bea-8e32-7b35d5f0891a",
+          "Active": true,
+          "Name": "PFD COM flip flop",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD COM OUT"
+          },
+          "GUID": "773e28f7-2ba8-443c-8717-5fd0e0486092",
+          "Active": true,
+          "Name": "PFD COM OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD COM IN"
+          },
+          "GUID": "c9587283-ee61-4b7a-940f-669a51f8e0b7",
+          "Active": true,
+          "Name": "PFD COM IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_com12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD COM Push"
+          },
+          "GUID": "b205a6d7-97cf-4200-b4af-5e1ca6e12d63",
+          "Active": true,
+          "Name": "PFD COM Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD CRSBARO OUT"
+          },
+          "GUID": "2e8f3cca-dc6a-4ceb-b2ef-aa23939604e0",
+          "Active": true,
+          "Name": "PFD Baro Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_crs_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_crs_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD CRSBARO IN"
+          },
+          "GUID": "bec046e6-7e45-4536-ae59-4a784017a3a4",
+          "Active": true,
+          "Name": "PFD CRS Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD CRSBARO IN"
+          },
+          "GUID": "6468ae98-e734-4fa6-b2dd-c14cd73632ce",
+          "Active": false,
+          "Name": "PFD Baro Encdr TBM Mod",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_crs_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD CRS BARO Push "
+          },
+          "GUID": "8797f9a3-4af6-413b-a157-3b65ba63c721",
+          "Active": true,
+          "Name": "PFD CRS Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/instruments/barometer_std",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD CRS BARO Push "
+          },
+          "GUID": "22c9c05f-6bee-4836-8273-f088ebb18d99",
+          "Active": false,
+          "Name": "PFD Baro Push TBM Mod",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_up",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD PAN Up"
+          },
+          "GUID": "0f5ba248-88ee-43bd-b719-7954d9060a21",
+          "Active": true,
+          "Name": "PFD PAN up",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_down",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_down",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD PAN Down"
+          },
+          "GUID": "7c546a91-6b3d-4fe2-8b83-da871b71a3ce",
+          "Active": true,
+          "Name": "PFD PAN down",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_left",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_left",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD PAN Left"
+          },
+          "GUID": "00ea8359-46d1-44ba-b33b-ddc0cd29070a",
+          "Active": true,
+          "Name": "PFD PAN  left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_right",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_right",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD PAN Right"
+          },
+          "GUID": "d5678c82-459b-4b3d-b5a9-4b40c4974be2",
+          "Active": true,
+          "Name": "PFD PAN  right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_range_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_range_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD RNG PAN Encd"
+          },
+          "GUID": "68c2e00f-f017-4fb3-ada3-ac3a0ad4c0ea",
+          "Active": true,
+          "Name": "PFD Range Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_pan_push",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD RNG PAN Push"
+          },
+          "GUID": "852f8777-c25a-4820-9dee-acfcfd83b74b",
+          "Active": true,
+          "Name": "PFD Range Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_direct",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD DIR TO"
+          },
+          "GUID": "32d8b219-a865-4cb7-89e1-48cfc74b241b",
+          "Active": true,
+          "Name": "PFD Direct To",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_menu",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD MENU"
+          },
+          "GUID": "54b9469f-bbf5-41b7-ba9b-1bf8df85fc8d",
+          "Active": true,
+          "Name": "PFD MENU",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fpl",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD FPL"
+          },
+          "GUID": "0347c7eb-e5e1-4bcf-b2f9-99db601d0a5d",
+          "Active": true,
+          "Name": "PFD FPL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_proc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD PROC"
+          },
+          "GUID": "44dfaf31-211f-42d4-978a-9fd4cb4bb823",
+          "Active": true,
+          "Name": "PFD PROC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_clr",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD CLR"
+          },
+          "GUID": "aba59c04-c230-4854-9b54-f130d2f2a813",
+          "Active": true,
+          "Name": "PFD CLR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_ent",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD ENT"
+          },
+          "GUID": "62cfd15d-b13a-4a65-b0e3-8f8fb8750bf5",
+          "Active": true,
+          "Name": "PFD ENT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fms_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fms_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD FMS OUT"
+          },
+          "GUID": "9398eaa7-0f3f-4045-bd89-133dbaea2eba",
+          "Active": true,
+          "Name": "PFD FMS OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fms_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_fms_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "PFD FMS Inner"
+          },
+          "GUID": "923ea3e7-8383-4ff4-9834-94b437d5264c",
+          "Active": true,
+          "Name": "PFD FMS IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_cursor",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PFD FMS Push"
+          },
+          "GUID": "2cf7afee-635d-41f2-98d3-9eb9eb9e9f8c",
+          "Active": true,
+          "Name": "PFD FMS Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "PFD",
+            "Serial": "SN-C89-364"
+          }
+        }
+      ]
+    },
+    {
+      "Label": "GMA",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "SPKR LED",
+            "Pin": "SPKR LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "SPKR LED",
+          "DeviceType": "Output",
+          "GUID": "5fd68296-87c4-43f1-ae57-dd519a1945ba",
+          "Active": false,
+          "Name": "SPKR",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "AUX LED",
+            "Pin": "AUX LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "AUX LED",
+          "DeviceType": "Output",
+          "GUID": "c3f048e9-7591-48bb-956d-f1a7900e29e5",
+          "Active": false,
+          "Name": "AUX",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "MAN SQ LED",
+            "Pin": "MAN SQ LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "MAN SQ LED",
+          "DeviceType": "Output",
+          "GUID": "e8167dbb-a0ad-4351-b70c-d9ecc39bd3dd",
+          "Active": false,
+          "Name": "MAN SQ",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PLAY LED",
+            "Pin": "PLAY LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "PLAY LED",
+          "DeviceType": "Output",
+          "GUID": "5a9bc2d0-fd22-42e9-9bb6-5d076e768ec0",
+          "Active": false,
+          "Name": "PLAY",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_com_selection"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 0.0
+          },
+          "Device": {
+            "Name": "COM1 MIC LED",
+            "Pin": "COM1 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "63267536-691e-414d-aa7a-0ec53f12e1a0",
+          "Active": true,
+          "Name": "COM1 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "6",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": true
+              },
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_selection_com1"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 LED",
+            "Pin": "COM1 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 LED",
+          "DeviceType": "Output",
+          "GUID": "9ca9786b-d25b-483a-9188-45e23b2c1fa1",
+          "Active": true,
+          "Name": "COM1",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "0",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_com_selection"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM2 MIC LED",
+            "Pin": "COM2 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM2 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "449ae79a-eba0-4055-b0b4-962748f86834",
+          "Active": true,
+          "Name": "COM2 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "7",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": true
+              },
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_selection_com2"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM2 LED",
+            "Pin": "COM2 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM2 LED",
+          "DeviceType": "Output",
+          "GUID": "09a05db0-0592-4bbe-97d2-716c06743d19",
+          "Active": true,
+          "Name": "COM2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM3 MIC LED",
+            "Pin": "COM3 MIC LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM3 MIC LED",
+          "DeviceType": "Output",
+          "GUID": "4f0d258f-6e5b-4244-9d77-0a51062154e3",
+          "Active": false,
+          "Name": "COM3 MIC",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM3 LED",
+            "Pin": "COM3 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM3 LED",
+          "DeviceType": "Output",
+          "GUID": "9440fc2f-e5c5-4ec7-9050-cbe70569c38e",
+          "Active": false,
+          "Name": "COM3",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PA LED",
+            "Pin": "PA LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "PA LED",
+          "DeviceType": "Output",
+          "GUID": "47c84a57-05e2-4b3f-aa91-846afef9b200",
+          "Active": false,
+          "Name": "PA",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 0.0
+          },
+          "Device": {
+            "Name": "MKR MUTE LED",
+            "Pin": "MKR MUTE LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "MKR MUTE LED",
+          "DeviceType": "Output",
+          "GUID": "32374b7e-64e4-4f1b-9ebe-b8168c6474a2",
+          "Active": false,
+          "Name": "MKR MUTE",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+            "Pin": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 LED|COM2 LED|COM3 LED|TEL LED|SPKR LED|HI SENS LED|NAV1 LED|NAV2 LED|PLAY LED|COPILOT LED|COM1 MIC LED|COM2 MIC LED|COM3 MIC LED|COM1 2 LED|PA LED|MKR MUTE LED|DME LED|AUX LED|MAN SQ LED|PILOT LED|ADF LED",
+          "DeviceType": "Output",
+          "GUID": "0e9bf040-569d-46af-bef4-a14f4c14f3a3",
+          "Active": false,
+          "Name": "All Lights",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/marker_sens"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "HI SENS LED",
+            "Pin": "HI SENS LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "HI SENS LED",
+          "DeviceType": "Output",
+          "GUID": "c5b95fab-7ff2-43cf-accc-d1525fbebfe8",
+          "Active": true,
+          "Name": "HI SENS",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "0",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": true
+              },
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "DME LED",
+            "Pin": "DME LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "DME LED",
+          "DeviceType": "Output",
+          "GUID": "4293a273-cacf-428e-89dd-d18e40670659",
+          "Active": false,
+          "Name": "DME",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "1",
+                "IfValue": "0",
+                "ElseValue": "1",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_selection_nav1"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "NAV1 LED",
+            "Pin": "NAV1 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "NAV1 LED",
+          "DeviceType": "Output",
+          "GUID": "30d47750-adb1-4704-a1fd-58224ff9cee8",
+          "Active": true,
+          "Name": "NAV1",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_selection_adf1"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "ADF LED",
+            "Pin": "ADF LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "ADF LED",
+          "DeviceType": "Output",
+          "GUID": "d8ec3cdf-7e57-483d-ba79-0510d7111263",
+          "Active": true,
+          "Name": "ADF",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": "sim/cockpit2/radios/actuators/audio_selection_nav2"
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "NAV2 LED",
+            "Pin": "NAV2 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "NAV2 LED",
+          "DeviceType": "Output",
+          "GUID": "3d3a084d-13cd-4bcd-8674-ac10957fed2a",
+          "Active": true,
+          "Name": "NAV2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "PILOT LED",
+            "Pin": "PILOT LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "PILOT LED",
+          "DeviceType": "Output",
+          "GUID": "a2f6542b-def7-463d-a8b6-fadb8337b0af",
+          "Active": false,
+          "Name": "PILOT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COPILOT LED",
+            "Pin": "COPILOT LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COPILOT LED",
+          "DeviceType": "Output",
+          "GUID": "84701350-ffce-4383-b097-2fa2b386bbfa",
+          "Active": false,
+          "Name": "COPILOT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "=",
+                "Value": "",
+                "IfValue": "1",
+                "ElseValue": "0",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "COM1 2 LED",
+            "Pin": "COM1 2 LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "COM1 2 LED",
+          "DeviceType": "Output",
+          "GUID": "f4d53904-42a9-4786-9e7a-2d54b8f6a308",
+          "Active": false,
+          "Name": "COM 1/2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "TEL LED",
+            "Pin": "TEL LED",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceName": "TEL LED",
+          "DeviceType": "Output",
+          "GUID": "88e8726e-6534-4713-bacd-9eb279204a53",
+          "Active": false,
+          "Name": "TEL",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$",
+                "Active": false
+              },
+              {
+                "Type": "Comparison",
+                "Operand": "",
+                "Value": "",
+                "IfValue": "",
+                "ElseValue": "",
+                "Active": false
+              }
+            ]
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/transmit_audio_com1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM1 MIC"
+          },
+          "GUID": "30b2a284-6b9c-461e-b5e4-573dc93e9fc0",
+          "Active": true,
+          "Name": "COM1 MIC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_com1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM1"
+          },
+          "GUID": "66da1520-4faf-4d29-a82b-0c52674dbeb0",
+          "Active": true,
+          "Name": "COM1",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/transmit_audio_com2",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM2 MIC"
+          },
+          "GUID": "9a9a420e-b63f-44e5-91dd-9a2d851269bb",
+          "Active": true,
+          "Name": "COM2 MIC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_com2",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM2"
+          },
+          "GUID": "38922965-3652-4a91-ac60-b97c80636ef8",
+          "Active": true,
+          "Name": "COM2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM3 MIC"
+          },
+          "GUID": "78162cfd-ab6b-4341-b278-336492cc806b",
+          "Active": false,
+          "Name": "COM3 MIC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM3"
+          },
+          "GUID": "4aa73b1b-a697-4589-bb9b-6a0316d35313",
+          "Active": false,
+          "Name": "COM3",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "TEL"
+          },
+          "GUID": "6903cf91-f59a-42f5-b789-908d7ee0b36c",
+          "Active": false,
+          "Name": "TEL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COM1 2"
+          },
+          "GUID": "b8e64b62-642c-4737-b1ef-6f340ac8ebc2",
+          "Active": false,
+          "Name": "COM 1/2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PA"
+          },
+          "GUID": "6016a4f1-99e0-4c7c-a5d3-fe2f0eaefe25",
+          "Active": false,
+          "Name": "PA",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "SPKR"
+          },
+          "GUID": "fde8a88b-58dd-4540-a893-c28a885b1776",
+          "Active": false,
+          "Name": "SPKR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/annunciator/marker_beacon_mute",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MKR MUTE"
+          },
+          "GUID": "3775d147-2a53-4bfd-a393-6ef0423cba28",
+          "Active": true,
+          "Name": "MKR MUTE",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/annunciator/marker_beacon_sens_toggle",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "HI SENSE"
+          },
+          "GUID": "752de589-8c37-411c-8a7e-cf8f10250792",
+          "Active": true,
+          "Name": "HI SENSE",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_dme",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "DME"
+          },
+          "GUID": "05f56c47-fced-4b2c-8fb9-75b28c4a6dc3",
+          "Active": true,
+          "Name": "DME",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_nav1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "NAV1"
+          },
+          "GUID": "5a871b25-515d-4d68-a50a-eb1a2a3551a8",
+          "Active": true,
+          "Name": "NAV1",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_adf1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "ADF"
+          },
+          "GUID": "71e87428-e49e-4b7b-8bb8-399e1183467a",
+          "Active": true,
+          "Name": "ADF",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/audio_panel/monitor_audio_nav2",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "NAV2"
+          },
+          "GUID": "882bbafd-96d8-4a76-965b-d555d97e2c0a",
+          "Active": true,
+          "Name": "NAV2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "AUX"
+          },
+          "GUID": "a99bcb48-3ab8-4a2c-a576-5dfc632a19d2",
+          "Active": false,
+          "Name": "AUX",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MAN SQ"
+          },
+          "GUID": "5757c623-62fe-431d-9d25-2da6cb70334d",
+          "Active": false,
+          "Name": "MAN SQ",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PLAY"
+          },
+          "GUID": "4d82de0a-f183-47ed-ac18-5742851c5336",
+          "Active": false,
+          "Name": "PLAY",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "PILOT"
+          },
+          "GUID": "919ce58b-a96c-4495-8bfd-1e8578dbe3df",
+          "Active": false,
+          "Name": "PILOT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "COPILOT"
+          },
+          "GUID": "29d2c6e1-0936-4160-892b-6d5f548eac46",
+          "Active": false,
+          "Name": "COPILOT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/G1000_display_reversion",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "DISP BKUP"
+          },
+          "GUID": "94e76d8f-c697-42dc-9225-f1f2a142f253",
+          "Active": true,
+          "Name": "DISP BKUP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "ENCDR INNER"
+          },
+          "GUID": "4b4b4ac2-dc1b-4f4b-a54f-0085a7e718f4",
+          "Active": false,
+          "Name": "PILOT ENCDR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "ENCDR OUTER"
+          },
+          "GUID": "fb5a6cfa-be39-4f51-ba54-8b88bdb0a9d5",
+          "Active": false,
+          "Name": "COPILOT ENCDR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "GMA",
+            "Serial": "SN-830-A75"
+          }
+        }
+      ]
+    },
+    {
+      "Label": "MFD",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "Type": "VariableSource",
+            "MobiFlightVariable": {
+              "Name": "XP C172 Avionics Lighting",
+              "TYPE": "number",
+              "Number": 0,
+              "Text": "",
+              "Expression": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "MFD BTN Backlight",
+            "Pin": "MFD BTN Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "MFD BTN Backlight",
+          "GUID": "0329ed87-677c-43b8-87df-54fa367ac4cb",
+          "Active": false,
+          "Name": "L:MFD BTN BACKLIGHT, Number",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "$ * 255",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "InputAction",
+          "GUID": "c769d205-d1e9-42f4-80a6-439eb63012a6",
+          "Active": false,
+          "Name": "A:LIGHT PANEL ON, Bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "0dc3e185-c596-4387-86a0-b482e9bbc5ad",
+          "Active": false,
+          "Name": "L:MFD BTN BACKLIGHT CONTROL",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "1a6d783b-f653-4748-b0e2-de8826026084",
+          "Active": false,
+          "Name": "L:MFD TIMER 10S",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "2d375cf8-caba-4679-9773-62eedacd5f46",
+          "Active": false,
+          "Name": "BTN BACKLIGHT CONTROL TIMER",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "MFD LCD Backlight",
+            "Pin": "MFD LCD Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "MFD LCD Backlight",
+          "GUID": "d25aee8b-5d22-4953-b5c6-0310e30dca92",
+          "Active": false,
+          "Name": "MFD LCD BACKLIGHT Type 1",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Interpolation",
+                "Values": {
+                  "0": 255.0,
+                  "0.370000004768372": 126.0,
+                  "2": 0.0
+                },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "MFD LCD Backlight",
+            "Pin": "MFD LCD Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "MFD LCD Backlight",
+          "GUID": "830359d5-8b29-436c-a7fb-6797ce068216",
+          "Active": false,
+          "Name": "MFD LCD BACKLIGHT Type 2",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Interpolation",
+                "Values": {
+                  "0": 0.0,
+                  "0.370000004768372": 126.0,
+                  "2": 255.0
+                },
+                "Count": 3,
+                "Max": 255.0,
+                "Min": 0.0,
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "eb6202a1-27ae-4ea4-bf42-410e7342c39b",
+          "Active": false,
+          "Name": "MFD PAN UP",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "c683a3b5-1aea-4632-8c85-69af2bc68fdf",
+          "Active": false,
+          "Name": "MFD PAN DN",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "f6b4a2fc-5911-4236-98bb-86c77a16aabb",
+          "Active": false,
+          "Name": "MFD PAN LT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "Source": {
+            "Type": "XplaneSource",
+            "XplaneDataRef": {
+              "Path": ""
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "DeviceType": "-",
+          "GUID": "67710520-638e-4441-9f60-5b7bc189f73d",
+          "Active": false,
+          "Name": "MFD PAN RT",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nvol",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:0"
+          },
+          "GUID": "854dc9d0-005f-4461-9338-41b9a0590ef4",
+          "Active": true,
+          "Name": "MFD NAV VOL Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nvol_dn",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nvol_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD NAV VOL"
+          },
+          "GUID": "4c320e84-2860-49d4-bd8f-3ea203f6a873",
+          "Active": true,
+          "Name": "MFD NAV VOL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav_ff",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:1"
+          },
+          "GUID": "292ebe49-7547-4189-848f-73498d9cd524",
+          "Active": true,
+          "Name": "MFD NAV Flip Flop",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD NAV OUT"
+          },
+          "GUID": "37108adf-7462-45a4-9b43-27b480684969",
+          "Active": true,
+          "Name": "MFD NAV OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD NAV IN"
+          },
+          "GUID": "2b4a8f54-e33d-4bbd-8cf2-9de4ad0e86e5",
+          "Active": true,
+          "Name": "MFD NAV IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:2"
+          },
+          "GUID": "8bd4f162-1744-4980-88c9-0a9c8fca7fd1",
+          "Active": true,
+          "Name": "MFD NAV Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_hdg_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_hdg_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD HDG Encdr"
+          },
+          "GUID": "6337555a-dd34-4521-8af4-b98a3fec0bc1",
+          "Active": true,
+          "Name": "MFD HDG Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_hdg_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD HDG Push"
+          },
+          "GUID": "7f3efe75-237f-4872-b918-3e897d0a580d",
+          "Active": true,
+          "Name": "MFD HDG Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_ap",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD AP"
+          },
+          "GUID": "fb8a3ac7-06f4-47c7-a2fa-b906556639c1",
+          "Active": true,
+          "Name": "MFD AP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fd",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD FD"
+          },
+          "GUID": "12afa54c-38ed-4ec2-a728-a79fa532b548",
+          "Active": true,
+          "Name": "MFD FD",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_hdg",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD HDG"
+          },
+          "GUID": "faf3f543-39b8-42fc-a5d5-dad6b4fe465d",
+          "Active": true,
+          "Name": "MFD HDG",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_alt",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD ALT"
+          },
+          "GUID": "4b460539-f965-4ec8-8967-5c14fdd780be",
+          "Active": true,
+          "Name": "MFD ALT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nav",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD NAV"
+          },
+          "GUID": "b580f005-5c5d-4f2d-a5a4-5cd7bfb147be",
+          "Active": true,
+          "Name": "MFD NAV",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_vnv",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD VNV"
+          },
+          "GUID": "4db2f57b-efc9-481f-a3e9-073308b270e2",
+          "Active": true,
+          "Name": "MFD VNV",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_apr",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD APR"
+          },
+          "GUID": "2498cc67-6897-4df5-9a55-f20214133336",
+          "Active": true,
+          "Name": "MFD APR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_bc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD BC"
+          },
+          "GUID": "3aa83ad9-905a-4956-8a6b-ac04bfb913b1",
+          "Active": true,
+          "Name": "MFD BC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_vs",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD VS"
+          },
+          "GUID": "e53572b8-72fa-4f15-934b-a3ae7e9da112",
+          "Active": true,
+          "Name": "MFD VS",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_flc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD FLC"
+          },
+          "GUID": "a19c4aba-96de-48b8-af79-58e3cba5ff54",
+          "Active": true,
+          "Name": "MFD FLC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nose_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD NOSE UP"
+          },
+          "GUID": "8248bb83-45da-40b7-9596-670d22588a33",
+          "Active": true,
+          "Name": "MFD NOSE UP",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_nose_down",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD NOSE DN"
+          },
+          "GUID": "f7a8c92e-bc65-4efd-9daf-3685406eb358",
+          "Active": true,
+          "Name": "MFD NOSE DN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_alt_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_alt_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD ALT OUT"
+          },
+          "GUID": "f07bd66b-8ba5-4c40-99d4-e24688231a37",
+          "Active": true,
+          "Name": "MFD ALT OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_alt_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_alt_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD ALT IN"
+          },
+          "GUID": "65482be4-6955-4a4f-8fe0-c4a11238433d",
+          "Active": true,
+          "Name": "MFD ALT IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/autopilot/altitude_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:3"
+          },
+          "GUID": "357518a1-c782-4035-92b0-b54169d63ded",
+          "Active": true,
+          "Name": "MFD ALT Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey1",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:4"
+          },
+          "GUID": "5b24d78b-d652-40ef-8710-f4c18c9061be",
+          "Active": true,
+          "Name": "MFD Soft Key 1",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey2",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:5"
+          },
+          "GUID": "16ce189d-ac76-4a85-89d5-fead8767e6eb",
+          "Active": true,
+          "Name": "MFD Soft Key 2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey3",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:6"
+          },
+          "GUID": "ade9154b-2b03-40e1-aa6b-90558010bfaf",
+          "Active": true,
+          "Name": "MFD Soft Key 3",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey4",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:7"
+          },
+          "GUID": "52e254f4-259f-4afd-84f0-01bae65ad5dd",
+          "Active": true,
+          "Name": "MFD Soft Key 4",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey5",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:8"
+          },
+          "GUID": "5101f562-7e07-4008-b811-811d3a8de949",
+          "Active": true,
+          "Name": "MFD Soft Key 5",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey6",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:9"
+          },
+          "GUID": "0975426f-dd43-4a26-be07-25b4e5cbde8f",
+          "Active": true,
+          "Name": "MFD Soft Key 6",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey7",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:10"
+          },
+          "GUID": "36a4b456-aa42-4c8f-99e3-141356e639a7",
+          "Active": true,
+          "Name": "MFD Soft Key 7",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey8",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:11"
+          },
+          "GUID": "061aa4c1-883b-4c55-b4ff-92ed2677ab33",
+          "Active": true,
+          "Name": "MFD Soft Key 8",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey9",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:12"
+          },
+          "GUID": "d7aea0cd-8fd1-4407-b6ef-2250c489dfcc",
+          "Active": true,
+          "Name": "MFD Soft Key 9",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey10",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:13"
+          },
+          "GUID": "ad553836-8ade-4a00-b800-71ee85b08a45",
+          "Active": true,
+          "Name": "MFD Soft Key 10",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey11",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:14"
+          },
+          "GUID": "66d93412-6824-4ec9-8b04-d05defa48cf1",
+          "Active": true,
+          "Name": "MFD Soft Key 11",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_softkey12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MUX1:15"
+          },
+          "GUID": "cb967881-6980-4932-9c33-c7e753650d06",
+          "Active": true,
+          "Name": "MFD Soft Key 12",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD COM VOL"
+          },
+          "GUID": "66649cdb-c602-4cfb-a051-b44cfe133c1f",
+          "Active": false,
+          "Name": "MFD COM VOL Encdr + BL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_cvol_dn",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_cvol_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD COM VOL"
+          },
+          "GUID": "80ecf1d3-34f2-4591-8bd6-2b956bc06ab7",
+          "Active": true,
+          "Name": "MFD COM VOL Encdr only",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {},
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD COM VOL"
+          },
+          "GUID": "aab1c1fb-01b3-4efc-a200-5f1932fcf1a0",
+          "Active": false,
+          "Name": "MFD BTN BACKLIGHT Custom Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_cvol",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD COM VOL Push"
+          },
+          "GUID": "1186b4e6-c15a-40ed-8eca-d7c97b36c5cc",
+          "Active": true,
+          "Name": "MFD COM Vol Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com_ff",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD COM Flip Flop"
+          },
+          "GUID": "7384ca0f-7eed-4757-aa9a-dd547a3cbfd2",
+          "Active": true,
+          "Name": "MFD COM flip flop",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD COM OUT"
+          },
+          "GUID": "770f5cc0-28a5-48d8-a7b4-00bd51de818e",
+          "Active": true,
+          "Name": "MFD COM OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD COM IN"
+          },
+          "GUID": "abdabe4c-1598-40bb-9a0d-178ceb84ad37",
+          "Active": true,
+          "Name": "MFD COM IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_com12",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD COM Push"
+          },
+          "GUID": "c7eb274f-5382-4b14-916c-bcd1cf6c535a",
+          "Active": true,
+          "Name": "MFD COM Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD CRSBARO OUT"
+          },
+          "GUID": "27d236c6-db36-4633-af5e-d857bf7618e9",
+          "Active": true,
+          "Name": "MFD Baro Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_crs_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_crs_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD CRSBARO IN"
+          },
+          "GUID": "0b11bb8c-41c1-482b-a5f8-9e3b80f8f845",
+          "Active": true,
+          "Name": "MFD CRS Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n1_baro_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD CRSBARO IN"
+          },
+          "GUID": "b9727c0e-c79b-4238-a2d0-028a165d9087",
+          "Active": false,
+          "Name": "MFD Baro Encdr TBM Mod",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_crs_sync",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD CRS BARO Push "
+          },
+          "GUID": "c0b8ceba-3835-40ab-9405-1c38806e6e64",
+          "Active": true,
+          "Name": "MFD CRS Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/instruments/barometer_std",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD CRS BARO Push "
+          },
+          "GUID": "7adab563-13a2-427f-98eb-3a1de72e32c3",
+          "Active": false,
+          "Name": "MFD Baro Push TBM Mod",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_up",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD PAN Up"
+          },
+          "GUID": "9783a53e-b051-457b-a54d-caf5795d4961",
+          "Active": true,
+          "Name": "MFD PAN up",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_down",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_down",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD PAN Down"
+          },
+          "GUID": "92e367cf-dbd9-4922-b6fa-6aceb0e6998d",
+          "Active": true,
+          "Name": "MFD PAN down",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_left",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_left",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD PAN Left"
+          },
+          "GUID": "fe7f81cc-51d5-49d0-a08b-df081b898656",
+          "Active": true,
+          "Name": "MFD PAN  left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 150,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_right",
+              "Expression": ""
+            },
+            "onHold": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_right",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD PAN Right"
+          },
+          "GUID": "43b5a97c-47d8-4ad3-b935-c063c9ddd65f",
+          "Active": true,
+          "Name": "MFD PAN  right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_range_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_range_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD RNG PAN Encd"
+          },
+          "GUID": "22118701-bafb-4f25-87f9-7847b4e87769",
+          "Active": true,
+          "Name": "MFD Range Encdr",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_pan_push",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD RNG PAN Push"
+          },
+          "GUID": "727af243-357c-4ea1-9842-b7b7564a800c",
+          "Active": true,
+          "Name": "MFD Range Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_direct",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD DIR TO"
+          },
+          "GUID": "b9a8ed1c-4acb-4e9c-aa2e-ff97137521ec",
+          "Active": true,
+          "Name": "MFD Direct To",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_menu",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD MENU"
+          },
+          "GUID": "2fb73916-1c38-466f-ad9b-8aabb5a4e9f0",
+          "Active": true,
+          "Name": "MFD MENU",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fpl",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD FPL"
+          },
+          "GUID": "5c816e15-cb3b-49de-b37c-5a38c0185cba",
+          "Active": true,
+          "Name": "MFD FPL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_proc",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD PROC"
+          },
+          "GUID": "54a321a4-3ff1-4688-98c3-9246ae959913",
+          "Active": true,
+          "Name": "MFD PROC",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_clr",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD CLR"
+          },
+          "GUID": "d128423a-9d4a-4ab9-af0f-916b6e1f1a87",
+          "Active": true,
+          "Name": "MFD CLR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_ent",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD ENT"
+          },
+          "GUID": "0250d7d3-3c9d-4321-8985-4e096b4b72e2",
+          "Active": true,
+          "Name": "MFD ENT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fms_outer_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fms_outer_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD FMS OUT"
+          },
+          "GUID": "784860e7-90b4-4821-9112-374749471f9e",
+          "Active": true,
+          "Name": "MFD FMS OUT",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "encoder": {
+            "onLeft": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fms_inner_down",
+              "Expression": ""
+            },
+            "onRight": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_fms_inner_up",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Encoder",
+            "Name": "MFD FMS Inner"
+          },
+          "GUID": "97b4d9e0-5cb8-45c9-8937-a09d2862a88d",
+          "Active": true,
+          "Name": "MFD FMS IN",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        },
+        {
+          "button": {
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0,
+            "onPress": {
+              "Type": "XplaneInputAction",
+              "InputType": "Command",
+              "Path": "sim/GPS/g1000n3_cursor",
+              "Expression": ""
+            }
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "MFD FMS Push"
+          },
+          "GUID": "7980e017-1bf3-40d1-aaf5-e4230d76e80d",
+          "Active": true,
+          "Name": "MFD FMS Push",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "MFD",
+            "Serial": "SN-D8F-39D"
+          }
+        }
+      ]
+    }
+  ],
+  "Sim": "xplane",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.10"
+}
